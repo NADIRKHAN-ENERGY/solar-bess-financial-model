@@ -1,0 +1,2 @@
+# Report the repo language as Python, not Jupyter Notebook
+*.ipynb linguist-documentation
