@@ -1,0 +1,50 @@
+# Saudi Arabia utility scale: 125 MWdc / 100 MWac single-axis PV with a 25 MW / 100 MWh
+# battery, selling under a 25-year PPA. Money is in USD.
+# The base case deliberately pairs a record-low awarded daytime tariff with global
+# benchmark costs, to measure the gap between them, and prices evening energy at the
+# level of new gas plants, to test whether storage can compete.
+# Sources and caveats: README, "Assumptions".
+name: Saudi utility-scale - 125 MWdc PV + 100 MWh BESS (PPA)
+seed: 42
+
+pv:
+  capacity_kwp: 125000
+  specific_yield: 2250        # kWh/kWp/yr with single-axis tracking (assumption)
+  latitude: 24.5
+  mounting: single_axis
+  degradation: 0.004
+  capex_per_kwp: 599          # IRENA projected 2025 global average installed cost
+  opex_per_kwp_yr: 9
+
+bess:
+  energy_kwh: 100000
+  power_kw: 25000
+  capex_per_kwh: 140          # IRENA 2025, four-hour utility-scale storage, installed
+  opex_pct_capex: 0.015
+  round_trip_efficiency: 0.88
+  min_soc: 0.05
+  capacity_fade: 0.02
+  replacement_year: 15
+  replacement_cost_fraction: 0.5
+  charge_hours: [9, 15]
+  discharge_hours: [18, 23]
+
+tariff:
+  mode: ppa
+  ppa_price: 0.0129           # Al Sadawi 2 GW PPA, USD/kWh
+  premium_hours: [18, 23]
+  premium_multiplier: 3.566   # evening energy at 4.6 c/kWh, the level of recent CCGT PPAs
+  export_limit_kw: 100000
+  escalation: 0.0
+
+finance:
+  currency: USD
+  project_life: 25
+  discount_rate: 0.065        # nominal WACC (assumption)
+  cost_of_equity: 0.09
+  debt_fraction: 0.75
+  interest_rate: 0.055
+  debt_tenor: 20
+  tax_rate: 0.20
+  depreciation_years: 20
+  opex_escalation: 0.02

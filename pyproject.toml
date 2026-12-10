@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solar-bess-financial-model"
+version = "0.1.0"
+description = "Techno-economic model for solar PV + battery storage: hourly dispatch, project finance, sensitivity and Monte Carlo"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nadir Khan Niazi" }]
+
+dependencies = ["numpy>=1.24", "pandas>=2.0", "matplotlib>=3.7", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+notebook = ["jupyter>=1.0"]
+
+[project.urls]
+Repository = "https://github.com/NADIRKHAN-ENERGY/solar-bess-financial-model"
+
+[project.scripts]
+sbfm = "sbfm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

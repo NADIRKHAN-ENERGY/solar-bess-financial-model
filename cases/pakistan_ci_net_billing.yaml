@@ -1,0 +1,55 @@
+# Pakistan commercial & industrial rooftop: 1 MWp PV + 1 MWh battery behind the meter,
+# under the net-billing regime of the NEPRA (Prosumer) Regulations, 2026.
+# Money is in PKR. Sources and caveats for every figure: README, "Assumptions".
+name: Pakistan C&I rooftop - 1 MWp PV + 1 MWh BESS (net billing)
+seed: 42
+
+pv:
+  capacity_kwp: 1000
+  specific_yield: 1500        # kWh/kWp/yr, central Punjab, fixed tilt (assumption)
+  latitude: 31.4
+  mounting: fixed
+  tilt: 25
+  degradation: 0.005
+  cloudy_months: [7, 8]       # monsoon
+  capex_per_kwp: 70000        # tier-1 panels ~PKR 40-48/W plus 50-70 % balance of system
+  opex_per_kwp_yr: 1000
+
+bess:
+  energy_kwh: 1000
+  power_kw: 500
+  capex_per_kwh: 45000        # ~USD 160/kWh installed at ~PKR 280/USD (assumption)
+  opex_pct_capex: 0.015
+  round_trip_efficiency: 0.88
+  min_soc: 0.10
+  capacity_fade: 0.02
+  replacement_year: 13
+  replacement_cost_fraction: 0.5
+  discharge_hours: [18, 22]   # hold stored solar for the tariff peak
+
+load:
+  annual_kwh: 2600000
+  profile: industrial_two_shift
+  weekend_days: 1
+  weekend_factor: 0.4
+
+tariff:
+  mode: behind_the_meter
+  import_offpeak: 23.67       # B-3 industrial, PKR/kWh, notified February 2026
+  import_peak: 35.68
+  peak_hours: [18, 22]
+  export_rate: 11.0           # net-billing buyback, PKR/kWh
+  escalation: 0.03
+  export_escalation: 0.0
+
+finance:
+  currency: PKR
+  project_life: 25
+  discount_rate: 0.16         # nominal WACC
+  cost_of_equity: 0.20
+  debt_fraction: 0.60
+  interest_rate: 0.145        # ~6-month KIBOR (12.4-12.7 %, Nov 2026) + 2 %
+  debt_tenor: 7
+  tax_rate: 0.29
+  depreciation_years: 10
+  opex_escalation: 0.06
